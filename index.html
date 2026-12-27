@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lưỡng Nguyệt Ký</title>
+<meta name="description" content="Game nhập vai 3D cổ trang bách hợp bằng tiếng Việt, chơi ngay trên trình duyệt. Nàng quên ta ba lần. Ba lần, nàng lại yêu ta từ đầu.">
+<meta property="og:title" content="Lưỡng Nguyệt Ký">
+<meta property="og:description" content="Game nhập vai 3D cổ trang bách hợp bằng tiếng Việt, chơi ngay trên trình duyệt. Nàng quên ta ba lần. Ba lần, nàng lại yêu ta từ đầu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://phuongtrang2112006-droid.github.io/luong-nguyet-ky/bia.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a0d26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a0d26'/%3E%3Ccircle cx='12' cy='14' r='7' fill='%23ffe9b8'/%3E%3Ccircle cx='22' cy='20' r='5' fill='%23b9d3f5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Charm:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Reflector.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js">
+<link rel="preload" as="script" href="js/core.js">
+<link rel="preload" as="script" href="js/audio.js">
+<link rel="preload" as="script" href="js/gfx.js">
+<link rel="preload" as="script" href="js/world.js">
+<link rel="preload" as="script" href="js/nguoi.js">
+<link rel="preload" as="script" href="js/chars.js">
+<link rel="preload" as="script" href="js/tao-so.js">
+<link rel="preload" as="script" href="js/tao.js">
+<link rel="preload" as="script" href="js/people.js">
+<link rel="preload" as="script" href="js/dress.js">
+<link rel="preload" as="script" href="js/story.js">
+<link rel="preload" as="script" href="js/ui.js">
+<link rel="preload" as="script" href="js/game.js">
+</head>
+<body>
+<canvas id="cv" aria-label="Khung cảnh trò chơi"></canvas>
+<div id="vig"></div>
+<div id="bars"><i></i><i></i></div>
+<div id="fx"></div>
+
+<section id="hud" hidden>
+  <div id="me">
+    <button id="face" title="Nhân vật (B)"><canvas width="128" height="128"></canvas><b id="lv">1</b></button>
+    <div class="st"><strong>Lâm Tịch Dao</strong><div class="bar hp"><i></i><span></span></div><div class="bar xp"><i></i></div><div class="coins"><span id="gold"></span><span id="hrt"></span></div></div>
+  </div>
+  <nav id="nav"></nav>
+  <div id="side">
+    <button id="mini" title="Bản đồ (M)"><canvas width="176" height="176"></canvas></button>
+    <div id="where"><b></b><span></span></div>
+    <div id="quest"><em></em><strong></strong><p></p><div class="row"><button id="go"></button><span id="dist"></span></div></div>
+  </div>
+  <div id="act"></div>
+  <div id="prompt" hidden><kbd>F</kbd><span></span></div>
+  <div id="boss" hidden><b></b><div class="bar"><i></i></div></div>
+  <div id="joy"><i></i></div>
+</section>
+<div id="marks"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="tip" hidden></div>
+
+<section id="dlg" hidden>
+  <div class="box"><h3></h3><p></p><span class="next"></span></div>
+  <button id="skip">Bỏ qua cảnh</button>
+</section>
+<div id="choices" hidden></div>
+<div id="card" hidden></div>
+<section id="panel" hidden></section>
+<section id="game2" hidden></section>
+<div id="fade"></div>
+
+<section id="title">
+  <div class="tt"><h1>Lưỡng Nguyệt Ký</h1><p>Nàng quên ta ba lần. Ba lần, nàng lại yêu ta từ đầu.</p><div id="tmenu"></div></div>
+  <div id="load"><div class="bar"><i></i></div><span>Đang mài mực</span></div>
+</section>
+<noscript>Trò chơi cần bật JavaScript.</noscript>
+<script type="module">
+const files = ['core', 'audio', 'gfx', 'world', 'nguoi', 'chars', 'tao-so', 'tao', 'people', 'dress', 'story', 'ui', 'game'];
+const msg = t => { const e = document.querySelector('#load span'); if (e) e.textContent = t; };
+try {
+  for (const [f, t] of [['700 58px Charm', 'Vọng Nguyệt Đình Thính Vũ'], ['500 19px Lora', 'Nguyệt']]) document.fonts.load(f, t).catch(() => {});
+  const [T, a, b, c, d, e] = await Promise.all([import('three'), import('three/addons/objects/Reflector.js'), import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'), import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
+  window.THREE = Object.assign({}, T, a, b, c, d, e);
+  /* đã tải trước cùng lúc bằng preload, ở đây chỉ chạy lần lượt; hỏng thì thử lại */ for (const f of files) for (let n = 0; ; n++) { if (await new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + f + '.js' + (n ? '?lai=' + n : ''); s.onload = () => ok(1); s.onerror = () => ok(0); document.head.append(s); })) break; if (n > 2) throw new Error('Không tải được ' + f); await new Promise(q => setTimeout(q, 400 * (n + 1))); }
+  await window.startGame();
+} catch (err) { console.error(err); msg('Không khởi động được: ' + (err && err.message || err) + '. Hãy kiểm tra kết nối mạng rồi tải lại trang.'); }
+</script>
+</body>
+</html>
